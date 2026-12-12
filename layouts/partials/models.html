@@ -1,0 +1,18 @@
+<section id="vd-models" hidden>
+<h4 class="text-gray text-lg mb-3">Yapay Zekâ Modelleri ve API Fiyatları</h4>
+<p class="text-muted">Kaynak: <a href="https://openrouter.ai/models" target="_blank" rel="noopener">OpenRouter</a>. Fiyatlar 1 milyon token başına USD; abonelik fiyatı değildir. Ek ücretler ve kullanım sınırları olabilir.</p>
+{{ with .Site.Data.models }}
+<p class="text-muted text-xs">Son güncelleme: {{ .updated }}</p>
+<div class="d-flex flex-wrap mb-3" style="gap:8px">
+<select id="vd-provider" class="form-control" style="max-width:220px"><option value="">Tüm geliştiriciler</option>{{ range sort (uniq (apply .models "index" "." "provider")) }}<option>{{ . }}</option>{{ end }}</select>
+<select id="vd-price" class="form-control" style="max-width:220px"><option value="">Tüm modeller</option><option value="free">Ücretsiz modeller</option></select>
+<select id="vd-sort" class="form-control" style="max-width:220px"><option value="">Varsayılan sıra</option><option value="input">En düşük girdi fiyatı</option><option value="output">En düşük çıktı fiyatı</option><option value="context">En geniş bağlam</option></select>
+</div>
+<div class="card"><div class="table-responsive"><table class="table text-sm mb-0" style="color:inherit"><thead><tr><th>Model</th><th>Geliştirici</th><th>Bağlam</th><th>Girdi / 1M</th><th>Çıktı / 1M</th><th>Girdi türleri</th><th>Çıktı türleri</th></tr></thead><tbody id="vd-model-rows">
+{{ range .models }}<tr data-provider="{{ .provider }}" data-free="{{ .free }}" data-input="{{ .input_price }}" data-output="{{ .output_price }}" data-context="{{ .context }}"><td><a href="https://openrouter.ai/{{ .id }}" target="_blank" rel="noopener">{{ .name }}</a></td><td>{{ .provider }}</td><td>{{ with .context }}{{ . }}{{ else }}—{{ end }}</td><td>{{ if ne .input_price nil }}${{ .input_price }}{{ else }}—{{ end }}</td><td>{{ if ne .output_price nil }}${{ .output_price }}{{ else }}—{{ end }}</td><td>{{ delimit .inputs ", " }}</td><td>{{ delimit .outputs ", " }}</td></tr>{{ end }}
+</tbody></table></div></div>
+{{ else }}<p>Model verileri henüz alınamadı.</p>{{ end }}
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const body=document.getElementById('vd-model-rows');if(!body)return;const rows=[...body.rows],provider=document.getElementById('vd-provider'),price=document.getElementById('vd-price'),sort=document.getElementById('vd-sort');let query='';window.vdFilterModels=q=>{query=q;let count=0;const norm=s=>s.toLocaleLowerCase('tr');const key=sort.value;const val=r=>r.dataset[key]!==''&&Number.isFinite(Number(r.dataset[key]))?Number(r.dataset[key]):(key==='context'?-Infinity:Infinity);const ordered=key?[...rows].sort((a,b)=>key==='context'?val(b)-val(a):val(a)-val(b)):rows;ordered.forEach(r=>{body.appendChild(r);const ok=(!provider.value||r.dataset.provider===provider.value)&&(!price.value||r.dataset.free==='true')&&norm(r.textContent).includes(norm(query.trim()));r.hidden=!ok;if(ok)count++});document.getElementById('vd-count').textContent=count+' model bulundu';};[provider,price,sort].forEach(e=>e.addEventListener('change',()=>window.vdFilterModels(query)));});
+</script>
