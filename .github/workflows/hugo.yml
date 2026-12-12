@@ -26,6 +26,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build site
         run: |
+          python3 scripts/build_catalog.py
           cp -R exampleSite/* .
           sed -i '/^theme[[:space:]]*=/d' config.toml
           mv data/webstack.yml data/webstack.json
