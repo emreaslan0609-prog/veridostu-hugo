@@ -1,0 +1,345 @@
+[
+  {
+    "slug": "agent",
+    "en": "Agent",
+    "tr": "Yapay zekâ ajanı",
+    "category": "Ajanlar",
+    "definition": "Bir hedefe ulaşmak için planlama yapan, araç kullanabilen ve karar verebilen yazılım sistemi.",
+    "example": "Takvimde uygun toplantı saatini bulma.",
+    "aliases": [
+      "AI agent",
+      "autonomous agent",
+      "agentic AI",
+      "intelligent agent"
+    ],
+    "sources": [
+      "https://cloud.google.com/discover/what-are-ai-agents",
+      "https://www.ibm.com/think/topics/ai-agents",
+      "https://github.com/resources/articles/what-are-ai-agents"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "tool-calling",
+    "en": "Tool Calling",
+    "tr": "Araç çağırma",
+    "category": "Ajanlar",
+    "definition": "Modelin tanımlı işlevleri veya API'leri yapılandırılmış parametrelerle çağırması.",
+    "example": "Hava durumu API'sinden veri alma.",
+    "aliases": [
+      "function calling",
+      "open functions",
+      "actions"
+    ],
+    "sources": [
+      "https://www.ibm.com/think/topics/tool-calling",
+      "https://blog.langchain.com/tool-calling-with-langchain/",
+      "https://platform.openai.com/docs/guides/function-calling"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "orchestration",
+    "en": "Orchestration",
+    "tr": "Orkestrasyon",
+    "category": "Ajanlar",
+    "definition": "Modellerin, araçların ve iş akışlarının koordinasyonu.",
+    "example": "Belge arama ve cevap üretme adımlarını yönetme.",
+    "aliases": [
+      "LLM orchestration"
+    ],
+    "sources": [
+      "https://www.ibm.com/think/topics/ai-orchestration",
+      "https://www.databricks.com/glossary/orchestration"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "rag",
+    "en": "Retrieval-Augmented Generation (RAG)",
+    "tr": "Bilgi getirme destekli üretim",
+    "category": "Bilgi erişimi",
+    "definition": "Modelin cevap üretmeden önce dış kaynaklardan ilgili bilgileri alması.",
+    "example": "Şirket belgelerine dayanarak soru cevaplama.",
+    "aliases": [
+      "RAG"
+    ],
+    "sources": [
+      "https://aws.amazon.com/what-is/retrieval-augmented-generation/",
+      "https://blogs.nvidia.com/blog/what-is-retrieval-augmented-generation/"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "embedding",
+    "en": "Embedding",
+    "tr": "Vektörel temsil",
+    "category": "Bilgi erişimi",
+    "definition": "Metin veya görsel gibi verilerin sayısal vektörlerle temsil edilmesi.",
+    "example": "Benzer anlamlı belgeleri bulma.",
+    "aliases": [
+      "vector embedding",
+      "embeddings"
+    ],
+    "sources": [
+      "https://www.cloudflare.com/learning/ai/what-are-embeddings/",
+      "https://www.ibm.com/think/topics/embedding",
+      "https://platform.openai.com/docs/guides/embeddings"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "vector-database",
+    "en": "Vector Database",
+    "tr": "Vektör veritabanı",
+    "category": "Bilgi erişimi",
+    "definition": "Vektörleri saklayan ve benzerlik araması yapabilen veritabanı.",
+    "example": "Ürün açıklamalarına göre anlamsal arama.",
+    "aliases": [
+      "vector store"
+    ],
+    "sources": [
+      "https://www.ibm.com/think/topics/vector-database",
+      "https://www.pinecone.io/learn/vector-database/",
+      "https://learn.microsoft.com/en-us/data-engineering/playbook/solutions/vector-database/"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "prompt",
+    "en": "Prompt",
+    "tr": "Komut",
+    "category": "Dil modelleri",
+    "definition": "Modelin yanıtını yönlendiren girdi veya talimat.",
+    "example": "Bir metni üç cümlede özetle.",
+    "aliases": [
+      "prompting",
+      "prompt engineering",
+      "prompting techniques"
+    ],
+    "sources": [
+      "https://dictionary.cambridge.org/dictionary/english/prompt",
+      "https://www.ulethbridge.ca/teachingcentre/what-are-prompts"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "context-window",
+    "en": "Context Window",
+    "tr": "Bağlam penceresi",
+    "category": "Dil modelleri",
+    "definition": "Modelin bir işlemde dikkate alabildiği token kapasitesi.",
+    "example": "Uzun bir belgeyi modele verme.",
+    "aliases": [
+      "token window"
+    ],
+    "sources": [
+      "https://www.coursera.org/articles/context-window",
+      "https://docs.claude.com/en/docs/build-with-claude/context-windows/"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "memory",
+    "en": "Memory",
+    "tr": "Bellek",
+    "category": "Ajanlar",
+    "definition": "Önceki etkileşimlerden gelen bilgilerin sonraki işlemlerde kullanılmak üzere saklanması.",
+    "example": "Kullanıcının dil tercihini hatırlama.",
+    "aliases": [
+      "agent memory",
+      "chat memory",
+      "session memory"
+    ],
+    "sources": [
+      "https://www.ibm.com/think/topics/ai-agent-memory",
+      "https://docs.langchain.com/oss/python/langgraph/memory"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "hallucination",
+    "en": "Hallucination",
+    "tr": "Halüsinasyon",
+    "category": "Güvenlik",
+    "definition": "Modelin gerçeğe aykırı veya uydurma bilgi üretmesi.",
+    "example": "Var olmayan bir makaleyi kaynak gösterme.",
+    "aliases": [
+      "AI hallucination",
+      "model hallucination",
+      "LLM hallucination",
+      "generative AI hallucination"
+    ],
+    "sources": [
+      "https://www.ibm.com/think/topics/ai-hallucinations",
+      "https://cloud.google.com/discover/what-are-ai-hallucinations",
+      "https://www.computer.org/publications/tech-news/trends/hallucinations-in-ai-models"
+    ],
+    "source": "https://github.com/Danielskry/gen-ai-glossary"
+  },
+  {
+    "slug": "llm",
+    "en": "Large Language Model (LLM)",
+    "tr": "Büyük dil modeli",
+    "category": "Dil modelleri",
+    "definition": "Büyük metin koleksiyonları üzerinde eğitilen dil işleme modeli.",
+    "example": "Soru cevaplama ve metin üretme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "token",
+    "en": "Token",
+    "tr": "Token",
+    "category": "Dil modelleri",
+    "definition": "Modelin işlediği metnin kodlanmış parçalarından biri.",
+    "example": "Bir kelimenin birden fazla tokena ayrılması.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "mcp",
+    "en": "Model Context Protocol (MCP)",
+    "tr": "Model Bağlam Protokolü",
+    "category": "Ajanlar",
+    "definition": "Yapay zekâ uygulamalarının dış araç ve kaynaklarla standart biçimde bağlantı kurmasını sağlayan protokol.",
+    "example": "Bir asistanın dosya arama aracına bağlanması.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "fine-tuning",
+    "en": "Fine-tuning",
+    "tr": "İnce ayar",
+    "category": "Eğitim",
+    "definition": "Önceden eğitilmiş modelin ek verilerle eğitilerek uyarlanması.",
+    "example": "Modeli müşteri destek diline uyarlama.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "inference",
+    "en": "Inference",
+    "tr": "Çıkarım",
+    "category": "Dil modelleri",
+    "definition": "Eğitilmiş modelin yeni girdiler üzerinde çıktı üretmesi.",
+    "example": "Bir fotoğrafın sınıfını tahmin etme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "transformer",
+    "en": "Transformer",
+    "tr": "Transformer mimarisi",
+    "category": "Eğitim",
+    "definition": "Dikkat mekanizmalarına dayanan sinir ağı mimarisi.",
+    "example": "Dil modeli eğitimi.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "attention",
+    "en": "Attention",
+    "tr": "Dikkat mekanizması",
+    "category": "Eğitim",
+    "definition": "Modelin girdinin farklı parçalarına farklı ağırlıklar vermesi.",
+    "example": "Bir zamirin ilgili ismini belirleme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "quantization",
+    "en": "Quantization",
+    "tr": "Nicemleme",
+    "category": "Altyapı",
+    "definition": "Model sayılarının daha düşük hassasiyetle temsil edilmesi.",
+    "example": "Modelin bellek ihtiyacını azaltma.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "temperature",
+    "en": "Temperature",
+    "tr": "Sıcaklık",
+    "category": "Dil modelleri",
+    "definition": "Örnekleme sırasında çıktı olasılıklarının dağılımını değiştiren parametre.",
+    "example": "Daha çeşitli yaratıcı metinler üretme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "supervised-learning",
+    "en": "Supervised Learning",
+    "tr": "Denetimli öğrenme",
+    "category": "Eğitim",
+    "definition": "Etiketli örneklerle model eğitme yöntemi.",
+    "example": "Etiketli e-postalarla spam tespiti.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "unsupervised-learning",
+    "en": "Unsupervised Learning",
+    "tr": "Denetimsiz öğrenme",
+    "category": "Eğitim",
+    "definition": "Etiket olmadan verideki yapıları öğrenme yöntemi.",
+    "example": "Müşterileri davranışlarına göre kümeleme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "reinforcement-learning",
+    "en": "Reinforcement Learning",
+    "tr": "Pekiştirmeli öğrenme",
+    "category": "Eğitim",
+    "definition": "Bir ajanın ödül sinyallerine göre davranış öğrenmesi.",
+    "example": "Oyun oynayan ajan eğitme.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "overfitting",
+    "en": "Overfitting",
+    "tr": "Aşırı öğrenme",
+    "category": "Eğitim",
+    "definition": "Modelin eğitim verisine fazla uyum sağlayıp yeni veride kötü sonuç vermesi.",
+    "example": "Eğitim başarısı yüksek, test başarısı düşük model.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "multimodal",
+    "en": "Multimodal AI",
+    "tr": "Çok modlu yapay zekâ",
+    "category": "Dil modelleri",
+    "definition": "Birden fazla veri türünü işleyebilen yapay zekâ sistemi.",
+    "example": "Görsel hakkında metinle soru sorma.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  },
+  {
+    "slug": "semantic-search",
+    "en": "Semantic Search",
+    "tr": "Anlamsal arama",
+    "category": "Bilgi erişimi",
+    "definition": "Kelime eşleşmesinin ötesinde anlam benzerliğine dayanan arama.",
+    "example": "Farklı sözcüklerle aynı konuyu arama.",
+    "aliases": [],
+    "sources": [],
+    "source": null
+  }
+]
