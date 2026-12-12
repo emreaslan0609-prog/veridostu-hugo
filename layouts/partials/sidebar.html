@@ -101,7 +101,7 @@
                                         </a>
                                         <ul>
                                             {{ range .list }}
-                                            <li><a href="#{{ md5 .term }}" class="smooth"><span>{{ .term }}</span></a></li>
+                                            <li><a href="#{{ md5 .term }}" class="smooth"><span title="{{ .term }}">{{ .term }}</span></a></li>
                                             {{ end }}
                                         </ul>
                                     </li> 
