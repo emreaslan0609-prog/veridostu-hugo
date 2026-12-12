@@ -30,6 +30,7 @@ jobs:
         run: |
           python3 scripts/build_catalog.py
           python3 scripts/fetch_models.py
+          python3 scripts/fetch_prices.py
           cp -R exampleSite/* .
           sed -i '/^theme[[:space:]]*=/d' config.toml
           mv data/webstack.yml data/webstack.json
