@@ -1,11 +1,11 @@
 name: code-sync
 
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   push-to-mirror:
+    if: github.repository == 'shenweiyan/WebStack-Hugo'
     runs-on: ubuntu-latest
     steps:
       - name: Clone
