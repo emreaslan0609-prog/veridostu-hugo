@@ -28,6 +28,8 @@ jobs:
         run: |
           cp -R exampleSite/* .
           sed -i '/^theme[[:space:]]*=/d' config.toml
+          mv data/webstack.yml data/webstack.json
+          python3 -c 'import json; a=json.load(open("data/webstack.json")); assert sum(len(g["links"]) for g in a)==748'
           hugo --baseURL https://emreaslan0609-prog.github.io/veridostu-hugo/
       - uses: actions/upload-pages-artifact@v3
         with:

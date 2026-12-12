@@ -147,6 +147,7 @@
         {{ end }}
     {{ end }}                        
 
+    {{ if .Site.Data.friendlinks }}
     <h4 class="text-gray text-lg mb-4">
         <i class="iconfont icon-book-mark-line icon-lg mr-2" id="friendlink"></i>Bağlantılar
     </h4>
@@ -157,4 +158,5 @@
 	    {{ end }}
         </div>
     </div>
+{{ end }}
 </div>
