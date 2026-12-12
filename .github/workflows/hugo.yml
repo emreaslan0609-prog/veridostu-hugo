@@ -27,7 +27,8 @@ jobs:
       - name: Build site
         run: |
           cp -R exampleSite/* .
-          hugo --themesDir ../ --theme veridostu-hugo --baseURL https://emreaslan0609-prog.github.io/veridostu-hugo/
+          sed -i '/^theme[[:space:]]*=/d' config.toml
+          hugo --baseURL https://emreaslan0609-prog.github.io/veridostu-hugo/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
