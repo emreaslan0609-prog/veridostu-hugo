@@ -3,6 +3,7 @@ from pathlib import Path
 url='https://raw.githubusercontent.com/f/prompts.chat/main/prompts.csv'
 with urllib.request.urlopen(url,timeout=60) as r:
     raw=r.read().decode('utf-8-sig')
+csv.field_size_limit(16 * 1024 * 1024)
 rows=list(csv.DictReader(io.StringIO(raw)))
 assert rows and {'act','prompt','for_devs','type','contributor'} <= rows[0].keys()
 items=[]
