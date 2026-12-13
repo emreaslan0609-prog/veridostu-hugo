@@ -1,10 +1,10 @@
 <div id="content" class="content-site customize-site">
 {{ partial "models.html" . }}
 {{ partial "prices.html" . }}
-{{ partial "free_tools.html" . }}
 {{ partial "glossary.html" . }}
-<div id="vd-tools">
+<section id="vd-tools" aria-label="Yapay zekâ araçları">
     {{ range .Site.Data.webstack }}
+<section class="vd-tool-group" id="{{ md5 .taxonomy }}">
         {{ if .list }}
             {{ range .list }}
 	    <!--正文网址导航--》
@@ -23,19 +23,19 @@
                 <div data-search="{{ .search_tr }} {{ .description_en }}" class="url-card col-6  col-sm-6 col-md-4 col-xl-5a col-xxl-6a">
                     <div class="url-body default">
 			<!--去除 Tooltip
-                        <a href="{{ .url }}" target="_blank" data-id="" data-url="{{ .url }}" class="card no-c mb-4" title="{{ .title }}">
+                        <a href="{{ .detail_path | relURL }}" data-id="" data-url="{{ .url }}" class="card no-c mb-4 vd-card-detail" title="{{ .title }}">
 			去除 Tooltip -->
 			{{ if .qrcode }}
                             {{ if findRE "http.*?(.|\n)*?" .qrcode }}
-                    	        <a href="javascript:" target="" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-html="true" 
+                            <a href="javascript:" target="" class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-html="true"
                                 title="<img src='{{ .qrcode }}' width='128'>">
                             {{ else }}
-                                <a href="javascript:" target="" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-html="true"
+                                <a href="javascript:" target="" class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-html="true"
                                 title="<img src='{{ $.Site.Params.logosPath }}/{{ .qrcode }}' width='128'>">
                             {{ end }}
                         {{ else }}
-                            <a href="{{ .url }}" target="_blank" data-id="" data-url="{{ .url }}"
-                            class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-original-title="{{ .description }}">
+                            <a href="{{ .detail_path | relURL }}" data-id="" data-url="{{ .url }}"
+                            class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-original-title="{{ .description }}">
 			{{ end }}
                             <div class="card-body">
                                 <div class="url-content d-flex align-items-center">
@@ -43,24 +43,24 @@
                                         {{ if findRE "http.*?(.|\n)*?" .logo }}
 					    {{ if $.Site.Params.defaultLogo }}
                                             <img loading="lazy" class="lazy" src="{{ .logo }}" data-src="{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo }}'" alt="{{ .title }}">
+                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo | relURL }}'" alt="{{ .title }}">
 					    {{ else }}
 					    <img loading="lazy" class="lazy" src="{{ .logo }}" data-src="{{ .logo }}"
                                                 onerror="this.onerror=null;this.src='{{ .logo }}'" alt="{{ .title }}">
 					    {{ end }}
                                         {{ else }}
 					    {{ if $.Site.Params.defaultLogo }}
-					    <img loading="lazy" class="lazy" src="{{ $.Site.Params.logosPath }}/{{ .logo }}" data-src="{{ $.Site.Params.logosPath }}/{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo }}'" alt="{{ .title }}">
+					    <img loading="lazy" class="lazy" src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}" data-src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}"
+                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo | relURL }}'" alt="{{ .title }}">
 					    {{ else }}
-                                            <img loading="lazy" class="lazy" src="{{ $.Site.Params.logosPath }}/{{ .logo }}" data-src="{{ $.Site.Params.logosPath }}/{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.logosPath }}/{{ .logo }}'" alt="{{ .title }}">
+                                            <img loading="lazy" class="lazy" src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}" data-src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}"
+                                                onerror="this.onerror=null;this.src='{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}'" alt="{{ .title }}">
 					    {{ end }}
                                         {{ end }}
                                     </div>
                                     <div class="url-info flex-fill">
                                         <div class="text-sm overflowClip_1">
-                                            <strong>{{ .title }}</strong>
+                                            <strong>{{ .title }}</strong>{{ if .sponsored }} <small class="vd-sponsored">Sponsorlu</small>{{ end }}
                                         </div>
                                         <p class="overflowClip_1 m-0 text-muted text-xs">{{ .description }}</p>
                                     </div>
@@ -68,7 +68,7 @@
                             </div>
                         </a>
                         <a href="{{ .url }}" class="togo text-center text-muted is-views" data-id="689"
-                            data-toggle="tooltip" data-placement="right" title="Siteye git" rel="nofollow">
+                            data-toggle="tooltip" data-placement="right" title="Siteye git" rel="noopener noreferrer{{ if .sponsored }} sponsored{{ end }}" target="_blank" aria-label="{{ .title }} resmi sitesi (yeni sekme)">
                             <i class="iconfont icon-goto"></i>
                         </a>
                     </div>
@@ -83,7 +83,7 @@
             <!-- {{ .taxonomy }} -->
             <div class="d-flex flex-fill">
                 <h4 class="text-gray text-lg mb-4">
-                    <i class="site-tag iconfont icon-tag icon-lg mr-1" id="{{ md5 .taxonomy }}"></i>
+                    <i class="site-tag iconfont icon-tag icon-lg mr-1" data-category-anchor="{{ md5 .taxonomy }}"></i>
                     {{ .taxonomy }}
                 </h4>
                 <!--div class="flex-fill"></div>
@@ -95,19 +95,19 @@
                 <div data-search="{{ .search_tr }} {{ .description_en }}" class="url-card col-6  col-sm-6 col-md-4 col-xl-5a col-xxl-6a">
                     <div class="url-body default">
 			<!--去除 Tooltip
-			<a href="{{ .url }}" target="_blank" data-id="" data-url="{{ .url }}" class="card no-c mb-4" title="{{ .title }}">
+			<a href="{{ .detail_path | relURL }}" data-id="" data-url="{{ .url }}" class="card no-c mb-4 vd-card-detail" title="{{ .title }}">
 			-->
 			{{ if .qrcode }}
                             {{ if findRE "http.*?(.|\n)*?" .qrcode }}
-			        <a href="javascript:" target="" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-html="true" 
+			        <a href="javascript:" target="" class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-html="true"
                                 title="<img src='{{ .qrcode }}' width='128'>">
                             {{ else }}
-                                <a href="javascript:" target="" class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-html="true"
+                                <a href="javascript:" target="" class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-html="true"
                                 title="<img src='{{ $.Site.Params.logosPath }}/{{ .qrcode }}' width='128'>">
                             {{ end }}
                         {{ else }}
-                            <a href="{{ .url }}" target="_blank" data-id="" data-url="{{ .url }}" 
-                            class="card no-c mb-4" data-toggle="tooltip" data-placement="bottom" data-original-title="{{ .description }}">
+                            <a href="{{ .detail_path | relURL }}" data-id="" data-url="{{ .url }}"
+                            class="card no-c mb-4 vd-card-detail" data-toggle="tooltip" data-placement="bottom" data-original-title="{{ .description }}">
 			{{ end }}
                             <div class="card-body">
                                 <div class="url-content d-flex align-items-center">
@@ -115,24 +115,24 @@
                                         {{ if findRE "http.*?(.|\n)*?" .logo }}
 					    {{ if $.Site.Params.defaultLogo }}
 					    <img loading="lazy" class="lazy" src="{{ .logo }}" data-src="{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo }}'" alt="{{ .title }}">
+                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo | relURL }}'" alt="{{ .title }}">
 					    {{ else }}
                                             <img loading="lazy" class="lazy" src="{{ .logo }}" data-src="{{ .logo }}"
                                                 onerror="this.onerror=null;this.src='{{ .logo }}'" alt="{{ .title }}">
 					    {{ end }}
                                         {{ else }}
 					    {{ if $.Site.Params.defaultLogo }}
-                                            <img loading="lazy" class="lazy" src="{{ $.Site.Params.logosPath }}/{{ .logo }}" data-src="{{ $.Site.Params.logosPath }}/{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo }}'" alt="{{ .title }}">
+                                            <img loading="lazy" class="lazy" src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}" data-src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}"
+                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.defaultLogo | relURL }}'" alt="{{ .title }}">
 					    {{ else }}
-                                            <img loading="lazy" class="lazy" src="{{ $.Site.Params.logosPath }}/{{ .logo }}" data-src="{{ $.Site.Params.logosPath }}/{{ .logo }}"
-                                                onerror="this.onerror=null;this.src='{{ $.Site.Params.logosPath }}/{{ .logo }}'" alt="{{ .title }}">
+                                            <img loading="lazy" class="lazy" src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}" data-src="{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}"
+                                                onerror="this.onerror=null;this.src='{{ printf "%s/%s" $.Site.Params.logosPath .logo | relURL }}'" alt="{{ .title }}">
 					    {{ end }}
                                         {{ end }}
                                     </div>
                                     <div class="url-info flex-fill">
                                         <div class="text-sm overflowClip_1">
-                                            <strong>{{ .title }}</strong>
+                                            <strong>{{ .title }}</strong>{{ if .sponsored }} <small class="vd-sponsored">Sponsorlu</small>{{ end }}
                                         </div>
                                         <p class="overflowClip_1 m-0 text-muted text-xs">{{ .description }}</p>
                                     </div>
@@ -140,7 +140,7 @@
                             </div>
                         </a>
                         <a href="{{ .url }}" class="togo text-center text-muted is-views" data-id="689"
-                            data-toggle="tooltip" data-placement="right" title="Siteye git" rel="nofollow">
+                            data-toggle="tooltip" data-placement="right" title="Siteye git" rel="noopener noreferrer{{ if .sponsored }} sponsored{{ end }}" target="_blank" aria-label="{{ .title }} resmi sitesi (yeni sekme)">
                             <i class="iconfont icon-goto"></i>
                         </a>
                     </div>
@@ -150,19 +150,21 @@
             <br />
             <!--END {{ .taxonomy }} -->
         {{ end }}
-    {{ end }}                        
+    </section>
+    {{ end }}
 
     {{ if .Site.Data.friendlinks }}
     <h4 class="text-gray text-lg mb-4">
         <i class="iconfont icon-book-mark-line icon-lg mr-2" id="friendlink"></i>Bağlantılar
     </h4>
     <div class="friendlink text-xs card">
-        <div class="card-body"> 
+        <div class="card-body">
 	    {{ range .Site.Data.friendlinks }}
 	    <a href="{{ .url }}" title="{{ .description }}" target="_blank">{{ .title }}</a>
 	    {{ end }}
         </div>
     </div>
 {{ end }}
-</div>
+<div id="vd-empty" class="card p-4 text-center" hidden><h2 class="h5">Eşleşen araç bulunamadı</h2><p>Farklı bir araç adı veya kullanım alanıyla arayın.</p><button type="button" id="vd-clear-search" class="btn btn-primary mt-3">Aramayı temizle</button></div>
+</section>
 </div>

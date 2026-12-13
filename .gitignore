@@ -1,0 +1,15 @@
+.tmp/
+.build/
+public/
+node_modules/
+test-results/
+playwright-report/
+exampleSite/content/araclar/
+exampleSite/data/webstack.json
+exampleSite/data/models.json
+exampleSite/data/prices.json
+exampleSite/data/prompts.json
+.hugo_build.lock
+.DS_Store
+__pycache__/
+*.pyc

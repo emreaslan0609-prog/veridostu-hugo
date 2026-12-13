@@ -1,87 +1,18 @@
-{{ if $.Site.Params.nightMode }}
-<body class="io-black-mode">
-{{ else }}
-<body class="io-grey-mode">
-{{ end }}
-    {{ if $.Site.Params.enablePreLoad }}
-    <div id="loading">
-        <style>
-            .loader {
-                width: 250px;
-                height: 50px;
-                line-height: 50px;
-                text-align: center;
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                transform: translate(-50%, -50%);
-                font-family: helvetica, arial, sans-serif;
-                font-weight: 900;
-                color: #f1404b;
-                letter-spacing: 0.2em
-            }
-
-            .loader::before,
-            .loader::after {
-                content: "";
-                display: block;
-                width: 15px;
-                height: 15px;
-                background: #f1404b;
-                position: absolute;
-                animation: load .7s infinite alternate ease-in-out
-            }
-
-            .loader::before {
-                top: 0
-            }
-
-            .loader::after {
-                bottom: 0
-            }
-
-            @keyframes load {
-                0% {
-                    left: 0;
-                    height: 30px;
-                    width: 15px
-                }
-
-                50% {
-                    height: 8px;
-                    width: 40px
-                }
-
-                100% {
-                    left: 235px;
-                    height: 30px;
-                    width: 15px
-                }
-            }
-        </style>
-        <div class="loader">{{ $.Site.Params.textPreLoad }}</div>
-    </div>
-    {{ end }}
-    <div class="page-container">
-	{{ if $.Site.Params.expandSidebar }}
-	<div id="sidebar" class="sticky sidebar-nav fade animate-nav" style="width: 170px">
-        {{ else }}
-        <div id="sidebar" class="sticky sidebar-nav fade mini-sidebar" style="width: 60px;">
-	{{ end }}
+<aside id="sidebar" class="sticky sidebar-nav mini-sidebar vd-sidebar">
             <div class="modal-dialog h-100 sidebar-nav-inner">
                 <div class="sidebar-logo border-bottom border-color">
                     <!-- logo -->
                     <div class="logo overflow-hidden">
-                        <a href="" class="logo-expanded">
-                            <img src="{{ absURL $.Site.Params.images.logoExpandLight }}" height="40" class="logo-light"
+                        <a href="{{ .Site.Home.RelPermalink }}" class="logo-expanded">
+                            <img src="{{ relURL $.Site.Params.images.logoExpandLight }}" height="40" class="logo-light"
                                 alt="{{ .Site.Title }}">
-                            <img src="{{ absURL $.Site.Params.images.logoExpandDark }}" height="40" class="logo-dark d-none"
+                            <img src="{{ relURL $.Site.Params.images.logoExpandDark }}" height="40" class="logo-dark d-none"
                                 alt="{{ .Site.Title }}">
                         </a>
-                        <a href="" class="logo-collapsed">
-                            <img src="{{ absURL $.Site.Params.images.logoCollapseLight }}" height="40" class="logo-light"
+                        <a href="{{ .Site.Home.RelPermalink }}" class="logo-collapsed">
+                            <img src="{{ relURL $.Site.Params.images.logoCollapseLight }}" height="40" class="logo-light"
                                 alt="{{ .Site.Title }}">
-                            <img src="{{ absURL $.Site.Params.images.logoCollapseDark }}" height="40" class="logo-dark d-none"
+                            <img src="{{ relURL $.Site.Params.images.logoCollapseDark }}" height="40" class="logo-dark d-none"
                                 alt="{{ .Site.Title }}">
                         </a>
                     </div>
@@ -100,20 +31,20 @@
                         <div class="sidebar-menu-inner">
                             <ul>
                                 <li class="sidebar-item">
-<a href="#{{ range first 1 .Site.Data.webstack }}{{ md5 .taxonomy }}{{ end }}" class="smooth change-href" data-change="#{{ range first 1 .Site.Data.webstack }}{{ md5 .taxonomy }}{{ end }}">
-<i class="fas fa-robot icon-fw icon-lg mr-2"></i><span>Yapay Zekâ Araçları</span><i class="iconfont icon-arrow-r-m sidebar-more text-sm"></i>
+<a href="{{ .Site.Home.RelPermalink }}#vd-tools" id="vd-categories-toggle" role="button" aria-expanded="false" aria-controls="vd-category-links" title="Yapay Zekâ Araçları">
+<i class="fas fa-robot icon-fw icon-lg mr-2" aria-hidden="true"></i><span>Yapay Zekâ Araçları</span><i class="iconfont icon-arrow-r-m sidebar-more text-sm" aria-hidden="true"></i>
 </a>
-<ul>
+<ul id="vd-category-links" hidden>
 {{ range .Site.Data.webstack }}
-<li class="vd-category"><a href="#{{ md5 .taxonomy }}" class="smooth"><i class="{{ .icon }} mr-2"></i><span title="{{ .taxonomy }}">{{ .taxonomy }}</span></a></li>
+<li class="vd-category"><a href="{{ $.Site.Home.RelPermalink }}#{{ md5 .taxonomy }}" data-section="vd-tools" data-category="{{ md5 .taxonomy }}"><i class="{{ .icon }} mr-2"></i><span title="{{ .taxonomy }}">{{ .taxonomy }}</span></a></li>
 {{ end }}
 </ul>
 </li>
-<li class="sidebar-item"><a href="#vd-models" id="vd-model-menu"><i class="fas fa-layer-group icon-fw icon-lg mr-2"></i><span>Yapay Zekâ Modelleri</span></a></li>
-<li class="sidebar-item vd-category"><a href="#vd-prices" id="vd-price-menu"><i class="fas fa-tags icon-fw icon-lg mr-2"></i><span>Abonelik Fiyatları</span></a></li>
-<li class="sidebar-item"><a href="#vd-glossary" id="vd-glossary-menu"><i class="fas fa-book icon-fw icon-lg mr-2"></i><span>Yapay Zekâ Sözlüğü</span></a></li>
-<li class="sidebar-item"><a href="#vd-free" id="vd-free-menu"><i class="fas fa-magic icon-fw icon-lg mr-2"></i><span>Ücretsiz Araçlar</span></a></li>
-                            </ul>           
+<li class="sidebar-item"><a href="{{ .Site.Home.RelPermalink }}#vd-models" data-section="vd-models" id="vd-model-menu"><i class="fas fa-layer-group icon-fw icon-lg mr-2"></i><span>Yapay Zekâ Modelleri</span></a></li>
+<li class="sidebar-item vd-category"><a href="{{ .Site.Home.RelPermalink }}#vd-prices" data-section="vd-prices" id="vd-price-menu"><i class="fas fa-tags icon-fw icon-lg mr-2"></i><span>Abonelik Fiyatları</span></a></li>
+<li class="sidebar-item"><a href="{{ .Site.Home.RelPermalink }}#vd-glossary" data-section="vd-glossary" id="vd-glossary-menu"><i class="fas fa-book icon-fw icon-lg mr-2"></i><span>Yapay Zekâ Sözlüğü</span></a></li>
+<li class="sidebar-item"><a href="https://tools.veridostu.com/" title="Ücretsiz Araçlar" id="vd-free-menu"><i class="fas fa-magic icon-fw icon-lg mr-2"></i><span>Ücretsiz Araçlar</span></a></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -122,22 +53,22 @@
                         <ul>
                             <li id="menu-item-237"
                                 class="menu-item menu-item-type-post_type menu-item-object-page menu-item-237 sidebar-item">
-                                <a href="{{ $.Site.Params.upload }}" target="_blank">
+                                <a href="{{ "arac-ekle/" | relURL }}">
                                     <i class="fas fa-file-upload icon-fw icon-lg mr-2"></i>
                                     <span>Araç öner</span></a>
                             </li>
 
 			    <li id="menu-item-212"
                                  class="menu-item menu-item-type-custom menu-item-object-custom menu-item-212 sidebar-item">
-                                 <a href="#friendlink" class="smooth">
+                                 <a href="{{ "sponsorlu-listeleme/" | relURL }}">
                                      <i class="fab fa-staylinked icon-fw icon-lg mr-2"></i>
-                                     <span>Bağlantılar</span>
+                                     <span>Sponsorlu listeleme</span>
                                  </a>
                             </li>
 
                             <li id="menu-item-213"
                                 class="menu-item menu-item-type-custom menu-item-object-custom menu-item-213 sidebar-item">
-                                <a target="_blank" rel="noopener" href="{{ $.Site.Params.about }}">
+                                <a href="{{ "about/" | relURL }}">
                                     <i class="fa fa-info-circle icon-fw icon-lg mr-2"></i>
                                     <span>Hakkımızda</span></a>
                             </li>
@@ -145,4 +76,6 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </aside>
+
+<button type="button" class="vd-menu-overlay" id="vd-menu-overlay" aria-label="Yan menüyü kapat" hidden></button>

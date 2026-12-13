@@ -1,0 +1,18 @@
+{{ $paginator := .Paginate (.Pages.ByTitle) 36 }}
+{{ if gt $paginator.PageNumber 1 }}
+  {{ .Scratch.Set "seoTitle" (printf "%s — Sayfa %d | VeriDostu" .Title $paginator.PageNumber) }}
+  {{ .Scratch.Set "seoCanonical" ($paginator.URL | absURL) }}
+{{ end }}
+{{ with $paginator.Prev }}{{ $.Scratch.Set "seoPrev" (.URL | absURL) }}{{ end }}
+{{ with $paginator.Next }}{{ $.Scratch.Set "seoNext" (.URL | absURL) }}{{ end }}
+{{ partial "header.html" . }}
+<main id="main" tabindex="-1" class="vd-document">
+  <nav class="vd-breadcrumb" aria-label="İçerik yolu"><a href="{{ .Site.Home.RelPermalink }}">Ana Sayfa</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  {{ .Content }}
+  <ul class="vd-catalog-list">{{ range $paginator.Pages }}<li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a><p>{{ .Description }}</p></li>{{ end }}</ul>
+  {{ if gt $paginator.TotalPages 1 }}<nav class="vd-pagination" aria-label="Sayfalama">{{ with $paginator.Prev }}<a href="{{ .URL }}">← Önceki</a>{{ end }}<span>{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>{{ with $paginator.Next }}<a href="{{ .URL }}">Sonraki →</a>{{ end }}</nav>{{ end }}
+</main>
+{{ partial "content_footer.html" . }}
+{{ partial "footer.html" . }}

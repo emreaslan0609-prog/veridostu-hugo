@@ -1,12 +1,15 @@
 baseURL = "https://emreaslan0609-prog.github.io/veridostu-hugo/"
 languageCode = "tr-TR"
+defaultContentLanguage = "tr"
 title = "VeriDostu | Yapay Zekâ Rehberi"
 publishDir = "public"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
 [params]
 author = "VeriDostu"
-description = "Yapay zekâ araçlarını keşfet."
-upload = "https://github.com/emreaslan0609-prog/veridostu-hugo/issues"
-about = "./about/"
+description = "Yapay zekâ araçlarını Türkçe açıklamalarla keşfedin; modelleri ve fiyatları inceleyin, ihtiyacınıza uygun çözümleri bulun."
+upload = "arac-ekle/"
+about = "about/"
 repository = "https://github.com/emreaslan0609-prog/veridostu-hugo"
 enablePreLoad = false
 textPreLoad = "VeriDostu"

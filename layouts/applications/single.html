@@ -1,0 +1,40 @@
+{{ partial "header.html" . }}
+<main id="main" tabindex="-1" class="vd-document">
+  <nav class="vd-breadcrumb" aria-label="İçerik yolu"><a href="{{ .Site.Home.RelPermalink }}">Ana Sayfa</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
+  <article><p class="vd-eyebrow">{{ if eq .Params.application_kind "sponsor" }}İŞ BİRLİĞİ{{ else }}TOPLULUKTAN KATALOĞA{{ end }}</p><h1>{{ .Title }}</h1>{{ .Content }}</article>
+  <form class="vd-application" id="vd-application" data-kind="{{ .Params.application_kind }}">
+    <h2>Başvuru bilgileri</h2>
+    <p>Yıldızlı (*) alanlar zorunludur. Başvurunuz önce e-posta taslağı olarak hazırlanır.</p>
+    <div class="vd-form-grid">
+      <label>Adınız / yetkili kişi *<input name="contact_name" autocomplete="name" required maxlength="100"></label>
+      <label>E-posta adresiniz *<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+      <label>Araç / marka adı *<input name="tool_name" required maxlength="120"></label>
+      <label>Resmi web sitesi *<input type="url" name="tool_url" placeholder="https://" required maxlength="500"></label>
+      {{ if eq .Params.application_kind "sponsor" }}
+      <label>Kurum / şirket<input name="company" autocomplete="organization" maxlength="150"></label>
+      <label>İlgilendiğiniz yerleşim *<select name="placement" required><option value="">Seçin</option><option>Kategori içinde sponsorlu kart</option><option>Araç detay sayfasında tanıtım</option><option>Özel iş birliği teklifi</option></select></label>
+      <label>Tercih edilen dönem<input name="period" placeholder="Örn. Ocak ayı, iki hafta" maxlength="100"></label>
+      <label>Tahmini bütçe (isteğe bağlı)<input name="budget" placeholder="Tutar ve para birimi" maxlength="100"></label>
+      <label class="vd-form-wide">Hedef kitle ve kampanya beklentiniz *<textarea name="description" rows="5" required minlength="20" maxlength="3000"></textarea></label>
+      {{ else }}
+      <label>Başvuru türü *<select name="request_type" required><option>Yeni araç önerisi</option><option>Mevcut araç bilgisini düzeltme</option><option>Bozuk bağlantı bildirimi</option></select></label>
+      <label>Kategori *<select name="category" required><option value="">Seçin</option>{{ range .Site.Data.webstack }}<option>{{ .taxonomy }}</option>{{ end }}<option>Diğer</option></select></label>
+      <label>Fiyat modeli *<select name="pricing" required><option value="">Seçin</option><option>Ücretsiz</option><option>Ücretsiz ve ücretli planlar</option><option>Ücretli</option><option>Ücretsiz deneme</option><option>Bilmiyorum</option></select></label>
+      <label>Araçla ilişkiniz<select name="relationship"><option>Kullanıcı / ziyaretçi</option><option>Geliştirici / ürün sahibi</option><option>Şirket temsilcisi</option></select></label>
+      <label class="vd-form-wide">Türkçe açıklama / düzeltme ayrıntısı *<textarea name="description" rows="5" required minlength="20" maxlength="3000" placeholder="Araç hangi sorunu çözüyor, kimler için uygun?"></textarea></label>
+      {{ end }}
+    </div>
+    <label class="vd-consent"><input name="consent" type="checkbox" required><span>Bu bilgilerin başvurumun değerlendirilmesi ve benimle iletişim kurulması için bilgi@veridostu.com adresine e-posta ile iletileceğini anladım. Girdiğim bilgilerin doğruluğunu kontrol ettim. *</span></label>
+    <button class="vd-button" type="submit">Başvuru taslağını hazırla →</button>
+    <div id="vd-application-result" class="vd-form-status" role="status" hidden>
+      <strong>Taslağınız hazır; başvurunuz henüz gönderilmedi.</strong>
+      <p>E-posta uygulamanızda açıp gözden geçirin ve gönderin. Uygulamanız açılmazsa metni kopyalayıp bilgi@veridostu.com adresine gönderebilirsiniz.</p>
+      <label>E-posta taslağı<textarea id="vd-application-draft" rows="10" readonly></textarea></label>
+      <div class="vd-form-actions"><a id="vd-application-mail" class="vd-button" href="mailto:bilgi@veridostu.com">E-posta uygulamasında aç</a><button id="vd-application-copy" class="vd-button vd-button-secondary" type="button">Metni kopyala</button></div>
+      <p id="vd-copy-status" aria-live="polite"></p>
+    </div>
+  </form>
+</main>
+<script src="{{ "assets/js/applications.js" | relURL }}" defer></script>
+{{ partial "content_footer.html" . }}
+{{ partial "footer.html" . }}

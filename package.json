@@ -1,0 +1,13 @@
+{
+  "name": "veridostu-hugo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/build_site.py",
+    "test": "python3 tests/check_site.py public",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

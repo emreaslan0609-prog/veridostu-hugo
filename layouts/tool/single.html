@@ -1,0 +1,36 @@
+{{ partial "header.html" . }}
+<main id="main" tabindex="-1" class="vd-document">
+  <nav class="vd-breadcrumb" aria-label="İçerik yolu"><a href="{{ .Site.Home.RelPermalink }}">Ana Sayfa</a><span aria-hidden="true">/</span><a href="{{ "araclar/" | relURL }}">Araçlar</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
+  <article>
+    <p class="vd-eyebrow">{{ .Params.tool_category }}</p>
+    <div class="vd-detail-title">
+      {{ $logo := .Params.tool_logo }}{{ if not (hasPrefix $logo "http") }}{{ $logo = printf "%s/%s" .Site.Params.logosPath $logo | relURL }}{{ end }}
+      <img src="{{ $logo }}" width="64" height="64" alt="" data-fallback="{{ .Site.Params.defaultLogo | relURL }}">
+      <h1>{{ .Title }}</h1>
+    </div>
+    <p class="vd-detail-lead">{{ .Description }}</p>
+    {{ if .Params.sponsored }}<p class="vd-sponsored">Sponsorlu listeleme · Bu görünürlük ticari iş birliği kapsamındadır.</p>{{ end }}
+    <a class="vd-button" href="{{ .Params.tool_url }}" target="_blank" rel="noopener noreferrer{{ if .Params.sponsored }} sponsored{{ end }}">{{ .Title }} resmi sitesine git ↗</a>
+    <dl class="vd-facts">
+      <div><dt>Kullanım alanı</dt><dd><a href="{{ .Site.Home.RelPermalink }}#{{ .Params.category_id }}">{{ .Params.tool_category }}</a></dd></div>
+      <div><dt>Katalogdaki fiyat modeli</dt><dd>{{ .Params.pricing }}</dd></div>
+      <div><dt>Resmi adres</dt><dd><a href="{{ .Params.tool_url }}" target="_blank" rel="noopener noreferrer{{ if .Params.sponsored }} sponsored{{ end }}">{{ .Params.tool_url }}</a></dd></div>
+      <div><dt>Katalog kaynağı</dt><dd>{{ .Params.source }} · Türkçe açıklama</dd></div>
+    </dl>
+    <h2>{{ .Title }} ne için kullanılır?</h2>
+    <p>{{ .Description }} Bu araç, {{ .Params.tool_category | lower }} kategorisinde listelenir. İhtiyacınıza uygunluğunu değerlendirmek için resmi sitedeki güncel özellikleri ve kullanım koşullarını inceleyebilirsiniz.</p>
+    <h2>Kullanmadan önce</h2>
+    <ul><li>Ücretsiz kullanım, deneme süresi ve kota bilgilerini resmi fiyatlandırma sayfasından doğrulayın.</li><li>Hesap, ödeme veya dosya yükleme gerekip gerekmediğini kontrol edin.</li><li>Kişisel veya hassas verileri paylaşmadan önce hizmetin gizlilik ve veri saklama koşullarını okuyun.</li><li>Yapay zekâ çıktılarının doğruluğunu kontrol edin.</li></ul>
+    <p class="vd-notice">Fiyat modeli kaynak katalogdan aktarılır; canlı fiyat teklifi veya bağımsız doğrulama anlamına gelmez. Özellikler ve fiyatlar sağlayıcı tarafından değiştirilebilir.</p>
+    <p>Eksik veya güncel olmayan bilgi mi gördünüz? <a href="{{ "arac-ekle/" | relURL }}?tool={{ .Title | urlquery }}&amp;url={{ .Params.tool_url | urlquery }}">Bu araç için düzeltme önerin.</a></p>
+    {{ $category := .Params.tool_category }}
+    {{ $related := first 4 (where (where .Site.RegularPages "Type" "tool") "Params.tool_category" $category | complement (slice .)) }}
+    {{ with $related }}<h2>Aynı alandaki araçlar</h2><ul class="vd-related">{{ range . }}<li><a href="{{ .RelPermalink }}"><strong>{{ .Title }}</strong></a><p>{{ .Description }}</p></li>{{ end }}</ul>{{ end }}
+  </article>
+</main>
+{{ $app := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" .Title "description" .Description "url" .Params.tool_url "mainEntityOfPage" .Permalink "applicationCategory" .Params.tool_category }}
+<script type="application/ld+json">{{ $app | jsonify | safeJS }}</script>
+{{ $crumbs := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "Ana Sayfa" "item" .Site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" "Araçlar" "item" ("araclar/" | absURL)) (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)) }}
+<script type="application/ld+json">{{ $crumbs | jsonify | safeJS }}</script>
+{{ partial "content_footer.html" . }}
+{{ partial "footer.html" . }}

@@ -1,1 +1,4 @@
-<p>找不到页面</p>
+{{ partial "header.html" . }}
+<main id="main" class="vd-document"><p class="vd-eyebrow">404</p><h1>Sayfa bulunamadı</h1><p>Bağlantı değişmiş olabilir. Aradığınız aracı ana sayfada bulabilirsiniz.</p><a class="vd-button" href="{{ .Site.Home.RelPermalink }}">Ana sayfaya dön</a></main>
+{{ partial "content_footer.html" . }}
+{{ partial "footer.html" . }}

@@ -1,44 +1,31 @@
-<div class="main-content flex-fill grid-bg">
     <div class="big-header-banner">
         <div id="header" class="page-header sticky">
             <div class="navbar navbar-expand-md">
                 <div class="container-fluid p-0">
 
-                    <a href="" class="navbar-brand d-md-none" title="{{ .Site.Title }}">
-                        <img src="{{ absURL $.Site.Params.images.logoCollapseLight }}" class="logo-light"
+                    <a href="{{ .Site.Home.RelPermalink }}" class="navbar-brand d-md-none" title="{{ .Site.Title }}">
+                        <img src="{{ relURL $.Site.Params.images.logoCollapseLight }}" class="logo-light" width="40" height="40"
                             alt="{{ .Site.Title }}">
-                        <img src="{{ absURL $.Site.Params.images.logoCollapseDark }}" class="logo-dark d-none"
+                        <img src="{{ relURL $.Site.Params.images.logoCollapseDark }}" class="logo-dark d-none" width="40" height="40"
                             alt="{{ .Site.Title }}">
                     </a>
 
-                    <div class="collapse navbar-collapse order-2 order-md-1">
+                    <div class="navbar-collapse order-2 order-md-1 vd-header-collapse">
                         <div class="header-mini-btn">
-                            <label>
-                                <input id="mini-button" type="checkbox">
-                                <svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <button id="vd-menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Yan menüyü aç">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <path class="line--1" d="M0 40h62c18 0 18-20-17 5L31 55"></path>
                                     <path class="line--2" d="M0 50h80"></path>
                                     <path class="line--3" d="M0 60h62c18 0 18 20-17-5L31 45"></path>
                                 </svg>
-                            </label>
-
+                            </button>
                         </div>
 
-                        <ul class="navbar-nav site-menu" style="margin-right: 16px;">
-                        {{ range .Site.Data.headers }}
-			<li {{ if .list }}class="menu-item-has-children"{{ end }}>
-				<a href="{{ .link }}">
-                                    <i class="{{ .icon }} fa-lg mr-2"></i>
-                                    <span>{{ .item }}</span>
-                                </a>
-				<ul class="sub-menu">
-				{{ range .list }}
-				    <li><a href="{{ .url }}">{{ .name }}</a></li>
-				{{ end }}
-				</ul>
-			    </li>
-			{{ end }}
-			</ul>
+                        <ul class="navbar-nav site-menu vd-top-nav" style="margin-right: 16px;">
+                            <li><a href="{{ .Site.Home.RelPermalink }}"><i class="fa fa-home fa-lg mr-2" aria-hidden="true"></i><span>Ana Sayfa</span></a></li>
+                            <li><a href="{{ .Site.Home.RelPermalink }}#vd-tools" data-section="vd-tools"><i class="fa fa-th fa-lg mr-2" aria-hidden="true"></i><span>Araçlar</span></a></li>
+                            <li><a href="{{ "about/" | relURL }}"><i class="fa fa-info-circle fa-lg mr-2" aria-hidden="true"></i><span>Hakkımızda</span></a></li>
+                        </ul>
 
                         {{ if not (eq $.Site.Params.qweather.key "") }}
                         <div class="rounded-circle weather">
@@ -84,7 +71,7 @@
                                     hitokoto.innerText = data.hitokoto
                                     })
                                     .catch(console.error)
-                            </script>                           
+                            </script>
                             <div id="hitokoto"><a href="#" target="_blank" id="hitokoto_text">疏影横斜水清浅，暗香浮动月黄昏。</a></div>
                         </li>
                         {{ end }}
@@ -93,10 +80,7 @@
                             <a href="javascript:" data-toggle="modal" data-target="#search-modal"><i
                                     class="iconfont icon-search icon-2x"></i></a>
                         </li-->
-                        <li class="nav-item d-md-none mobile-menu ml-3 ml-md-4">
-                            <a href="javascript:" id="sidebar-switch" data-toggle="modal"
-                                data-target="#sidebar"><i class="iconfont icon-classification icon-2x"></i></a>
-                        </li>
+
                     </ul>
                 </div>
             </div>

@@ -1,1 +1,7 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ .Title }} | Veridostu</title><meta name="description" content="{{ .Description }}"><link rel="canonical" href="{{ .Permalink }}"></head><body style="font:17px system-ui;max-width:760px;margin:40px auto;padding:20px;line-height:1.7"><a href="{{ "/" | relURL }}">Veridostu ana sayfa</a><h1>{{ .Title }}</h1>{{ .Content }}</body></html>
+{{ partial "header.html" . }}
+<main id="main" tabindex="-1" class="vd-document">
+  <nav class="vd-breadcrumb" aria-label="İçerik yolu"><a href="{{ .Site.Home.RelPermalink }}">Ana Sayfa</a><span aria-hidden="true">/</span><span aria-current="page">{{ .Title }}</span></nav>
+  <article><p class="vd-eyebrow">VERİDOSTU</p><h1>{{ .Title }}</h1>{{ .Content }}</article>
+</main>
+{{ partial "content_footer.html" . }}
+{{ partial "footer.html" . }}

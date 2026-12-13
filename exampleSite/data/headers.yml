@@ -1,9 +1,12 @@
 - item: Ana Sayfa
   icon: fa fa-home
-  link: "./"
+  link: "/"
 - item: Araçlar
   icon: fa fa-th
-  link: "#content"
+  link: "/#vd-tools"
+- item: Ücretsiz Araçlar
+  icon: fa fa-magic
+  link: "https://tools.veridostu.com/"
 - item: Hakkımızda
   icon: fa fa-info-circle
-  link: "./about/"
+  link: "/about/"

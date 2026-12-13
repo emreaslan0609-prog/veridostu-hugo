@@ -1,32 +1,20 @@
         <footer class="main-footer footer-type-1 text-xs">
             <div id="footer-tools" class="d-flex flex-column">
-                <a href="javascript:" id="go-to-up" class="btn rounded-circle go-up m-1" rel="go-top">
+                <a href="#top" id="go-to-up" class="btn rounded-circle go-up m-1" rel="go-top">
                     <i class="iconfont icon-to-up"></i>
                 </a>
                 <!-- 右下角搜索  -->
-                <a href="javascript:" data-toggle="modal" data-target="#search-modal" class="btn rounded-circle m-1"
+                <a href="{{ .Site.Home.RelPermalink }}#search-text" aria-label="Araç ara" class="btn rounded-circle m-1"
                     rel="search" one-link-mark="yes">
                     <i class="iconfont icon-search"></i>
                 </a>
-                <a href="https://github.com/emreaslan0609-prog/veridostu-hugo/issues" class="btn rounded-circle kefu m-1" target="_blank" data-toggle="tooltip" data-placement="left" title="İletişim">
-                    <i class="mode-ico iconfont icon-qq"></i>
+                <a href="mailto:bilgi@veridostu.com" class="btn rounded-circle kefu m-1" data-toggle="tooltip" data-placement="left" title="bilgi@veridostu.com" aria-label="İletişim: bilgi@veridostu.com">
+                    <i class="fas fa-envelope"></i>
                 </a>
                 <!-- 右下角搜索 end -->
-                {{ if $.Site.Params.nightMode }} 
-                <a href="javascript:" onclick="window.location.href='javascript:switchNightMode()'" class="btn rounded-circle switch-dark-mode m-1" id="yejian"
-                    data-toggle="tooltip" data-placement="left" title="Koyu tema">
-                    <i class="mode-ico iconfont icon-light"></i>
-                </a>
-		{{ else }}
-		<a href="javascript:" onclick="window.location.href='javascript:switchNightMode()'" class="btn rounded-circle switch-dark-mode m-1" id="yejian"
-                    data-toggle="tooltip" data-placement="left" title="Açık tema">
-                    <i class="mode-ico iconfont icon-night"></i>
-                </a>
-                {{ end }}
+                <button type="button" id="vd-theme" class="btn rounded-circle switch-dark-mode m-1" aria-label="Koyu temaya geç"><i class="mode-ico iconfont icon-night" aria-hidden="true"></i></button>
             </div>
             <div class="footer-inner">
-                <div class="footer-text">{{ replace $.Site.Params.footer.copyright "{year}" now.Year | markdownify }}</div>
+                <div class="footer-text"><a href="{{ "arac-ekle/" | relURL }}">Araç öner</a> · <a href="{{ "sponsorlu-listeleme/" | relURL }}">Sponsorlu listeleme</a> · <a href="mailto:bilgi@veridostu.com">İletişim</a> · <a href="{{ "sitemap.xml" | relURL }}">Site haritası</a><br>{{ replace $.Site.Params.footer.copyright "{year}" now.Year | markdownify }}</div>
             </div>
         </footer>
-    </div><!-- main-content end -->
-</div><!-- page-container end -->

@@ -1,65 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1" />
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#f9f9f9" />
-    <title>{{ .Site.Title }}</title>
-    <link rel="shortcut icon" href="{{ absURL $.Site.Params.images.favicon }}" />
-    <meta name="keywords" content="{{ .Site.Title }}" />
-    {{ if $.Site.Params.seo.baiduSiteVer }}
-    <meta name="baidu-site-verification" content="{{ $.Site.Params.seo.baiduSiteVer }}" />
-    {{ end }}
-    <link rel="stylesheet" id="block-library-css"
-        href="{{ absURL "assets/css/block-library.min-5.6.2.css" }}" type="text/css" media="all" />
-    <link rel="stylesheet" id="iconfont-css" href="{{ absURL "assets/css/iconfont-3.03029.1.css" }}"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="bootstrap-css" href="{{ absURL "assets/css/bootstrap.min-4.3.1.css" }}"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="fancybox-css" href="{{ absURL "assets/css/fancybox.min-3.5.7.css" }}"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="iowen-css" href="{{ absURL "assets/css/style-3.03029.1.css" }}"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="custom-css" href="{{ absURL "assets/css/custom-style.css" }}"
-        type="text/css" media="all" />
-    <link rel="stylesheet" id="fortawesome-css" href="{{ absURL "assets/fontawesome-5.15.4/css/all.min.css" }}" type="text/css" />
-    <script type="text/javascript" src="{{ absURL "assets/js/jquery.min-3.2.1.js" }}" id="jquery-js"></script>
-    
-    <!-- 百度统计 -->
-    <script>
-        {{ with .Site.Params.seo.baiduhmid }}
-        var _hmt = _hmt || [];
-            (function () {
-                var hm = document.createElement("script");
-                hm.src = "https://hm.baidu.com/hm.js?{{ $.Site.Params.seo.baiduhmid }}";
-                var s = document.getElementsByTagName("script")[0];
-                s.parentNode.insertBefore(hm, s);
-            })();
-        {{ end }}
-    </script>
-    <!-- end 百度统计 -->
-
-    <!-- 51.LA 网站统计 -->
-    {{ with .Site.Params.seo.tj51laid }}
-    <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-    <script>LA.init({id:"{{ $.Site.Params.seo.tj51laid }}",ck:"{{ $.Site.Params.seo.tj51lack }}"})</script>    
-    {{ end }} 
-    <!-- end 51.LA 网站统计 -->
-
-    <!-- Google AdSense -->
-    {{ if .Site.Params.seo.GoogleAdsClient }}
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $.Site.Params.seo.GoogleAdsClient }}" crossorigin="anonymous"></script>
-    {{ end }}
-    <!-- end Google AdSense -->
-
-    <!-- Fancybox -->
-    {{if .Page.Site.Params.fancybox }}
-    <link rel="stylesheet" id="fancybox-css" href="{{ absURL "assets/css/fancybox.min-3.5.7.css" }}"/>
-    <script type="text/javascript" id="fancybox-js" src="{{ absURL "assets/js/fancybox.min-3.5.7.js" }}"></script>
-    {{ end }}
-    <!-- end Fancybox -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := .Site.Title }}
+  {{ if not .IsHome }}{{ $title = printf "%s | VeriDostu" .Title }}{{ end }}
+  {{ $title = .Scratch.Get "seoTitle" | default $title }}
+  {{ $canonical := .Scratch.Get "seoCanonical" | default .Permalink }}
+  {{ $description := .Description | default .Site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="theme-color" content="#123e49">
+  <meta name="author" content="VeriDostu">
+  <link rel="canonical" href="{{ $canonical }}">
+  {{ with .Scratch.Get "seoPrev" }}<link rel="prev" href="{{ . }}">{{ end }}
+  {{ with .Scratch.Get "seoNext" }}<link rel="next" href="{{ . }}">{{ end }}
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:url" content="{{ $canonical }}">
+  <meta property="og:site_name" content="VeriDostu">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="{{ "assets/images/veridostu-share.png" | absURL }}">
+  <meta property="og:image:alt" content="VeriDostu — Türkçe yapay zekâ rehberi">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ "assets/images/veridostu-share.png" | absURL }}">
+  <link rel="icon" type="image/svg+xml" href="{{ .Site.Params.images.favicon | relURL }}">
+  {{ if eq .Kind "404" }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow">{{ end }}
+  {{ if .IsHome }}
+    {{ $website := dict "@context" "https://schema.org" "@type" "WebSite" "name" "VeriDostu" "url" .Site.Home.Permalink "description" $description "inLanguage" "tr" }}
+    <script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+    {{ $org := dict "@context" "https://schema.org" "@type" "Organization" "name" "VeriDostu" "url" .Site.Home.Permalink "email" "bilgi@veridostu.com" "logo" ("assets/images/veridostu.svg" | absURL) }}
+    <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+  {{ else }}
+    {{ $page := dict "@context" "https://schema.org" "@type" "WebPage" "name" $title "url" .Permalink "description" $description "inLanguage" "tr" }}
+    <script type="application/ld+json">{{ $page | jsonify | safeJS }}</script>
+  {{ end }}
+  <link rel="stylesheet" href="{{ "assets/css/bootstrap.min-4.3.1.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/iconfont-3.03029.1.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/style-3.03029.1.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/fontawesome-5.15.4/css/all.min.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/custom-style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/css/veridostu-fixes.css" | relURL }}">
+  <script src="{{ "assets/js/veridostu.js" | relURL }}" defer></script>
 </head>
+<body id="top" class="io-grey-mode vd-page" data-home="{{ .Site.Home.RelPermalink }}" data-is-home="{{ .IsHome }}">
+<a class="vd-skip" href="#main">İçeriğe geç</a>
+<div class="page-container">
+  {{ partial "sidebar.html" . }}
+  <div class="main-content flex-fill grid-bg">
+    {{ partial "content_header.html" . }}

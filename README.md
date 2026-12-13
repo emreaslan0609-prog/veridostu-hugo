@@ -1,90 +1,90 @@
-> [!NOTE]
-> **2025年05月17日：更多新功能，请参考：<https://github.com/PageXHub> 项目！**
+# VeriDostu — Türkçe yapay zekâ rehberi
 
+Yapay zekâ araçlarını kullanım alanlarına göre keşfetmek için Hugo tabanlı statik katalog. Araç açıklamaları Türkçedir; model ve abonelik tabloları ayrı kaynaklardan güncellenir.
 
-## 一个基于 Hugo 的静态响应式网址导航主题 
+- Yayın adresi: <https://emreaslan0609-prog.github.io/veridostu-hugo/>
+- Ücretsiz tarayıcı araçları: <https://tools.veridostu.com/>
+- İletişim: <bilgi@veridostu.com>
 
-本项目是基于**纯静态**的网址导航网站 [webstack.cc](https://github.com/WebStackPage/WebStackPage.github.io) 制作的 [Hugo](https://gohugo.io/) 主题，是一个基于 Hugo 的静态响应式网址导航主题。<br/>
+## Yerel derleme
 
-### 主题开源地址
+Hugo **0.122.0**, Python **3.9+** ve tarayıcı testleri için Node.js **22+** kullanılır.
 
-[**GitHub**](https://github.com/shenweiyan/WebStack-Hugo) | [**Gitee**](https://gitee.com/shenweiyan/WebStack-Hugo) | [**GitCode**](https://gitcode.com/shenweiyan/WebStack-Hugo)
+```bash
+# Güncel harici tablolar isteğe bağlıdır; ağ erişimi gerektirir.
+python3 scripts/fetch_models.py
+python3 scripts/fetch_prices.py
 
-### 主题演示地址
-
-<https://webstack-demo.weiyan.cc/>
-
-### 特色功能
-
-这是 Hugo 版 WebStack 主题。可以借助下面的平台直接托管部署，无需服务器。
-- [Webify](https://webify.cloudbase.net/) | [Netlify](https://app.netlify.com/) | [Cloudflare Pages](https://pages.cloudflare.com) | [Vercel](https://vercel.com) | [Github Pages](https://pages.github.com/)
-
-总体说一下特点：
-
-- 采用了一直以来最喜欢的 Hugo 部署方式，方便高效。
-- 主要的配置信息都集成到了 `config.toml`，一键完成各种自定义的配置。
-- 导航的各个信息都集成在 `data/webstack.yml` 文件中，方便后续增删改动。
+python3 scripts/build_site.py
+python3 tests/check_site.py public
+python3 scripts/serve_preview.py
 ```
-- taxonomy: 科研办公
-  icon: fas fa-flask fa-lg
-  list:
-    - term: 生物信息
-      links:
-        - title: NCBI
-          logo: ncbi.jpg
-          url: https://www.ncbi.nlm.nih.gov/
-          description: National Center for Biotechnology Information.
-        - title: Bioconda
-          logo: bioconda.jpg
-          url: https://anaconda.org/bioconda/
-          description: "Bioconda :: Anaconda.org."
-    - term: 云服务器
-      links:
-        - title: 阿里云
-          logo: 阿里云.jpg
-          url: https://www.aliyun.com/
-          description: 上云就上阿里云。
-        - title: 腾讯云
-          logo: 腾讯云.jpg
-          url: https://cloud.tencent.com/
-          description: 产业智变，云启未来。
+
+Önizleme: `http://127.0.0.1:4173/veridostu-hugo/`. Hugo farklı bir yerdeyse `python3 scripts/build_site.py --hugo /hugo/dosyasının/yolu` kullanın.
+
+Derleme, `exampleSite/` içeriğini ve tema dosyalarını `.build/` altında birleştirip `public/` üretir. Depo köküne içerik veya yapılandırma kopyalamaz. Üretilen katalog ve detay dosyaları Git’e eklenmez; her dağıtımda kaynaktan hazırlanır.
+
+## Araçlar ve detay sayfaları
+
+Kaynak: `datasets/ai-toolbox.json`. Türkçe açıklamalar: `datasets/translations-tr.json`.
+
+`python3 scripts/build_catalog.py`:
+
+- Aynı URL’nin birden fazla kayıtta bulunmasını kontrol eder.
+- Türkçe açıklamaları katalogla birleştirir.
+- `exampleSite/data/webstack.json` verisini hazırlar.
+- Her araç için `/araclar/ad-urlkimliği/` biçiminde kalıcı bir detay yolu oluşturur.
+- Detaylarda kategori, fiyat modeli, resmi site, kaynak ve düzeltme bağlantısı sunar.
+
+Araç adını değiştirmek yolun ad kısmını değiştirir; yayımlanmış bir sayfanın yolunu değiştirirken eski adres için Hugo `aliases` yönlendirmesi planlayın. URL kimliği, farklı araçların aynı ada sahip olmasından doğabilecek çakışmaları engeller.
+
+Araç kartı detay sayfasına, kartın yanındaki yönlendirme simgesi aracın resmi sitesine gider. Katalogdaki fiyat modeli canlı fiyat teklifi veya bağımsız doğrulama anlamına gelmez.
+
+## Gezinme ve arama
+
+`static/assets/js/veridostu.js` menü, tema ve tarayıcı içi aramayı yönetir; mevcut tema renklerini, arama bandını ve kart düzenini değiştirmez. Eski `app-mini.js` / `app-anim.js` gezinme kodları yüklenmez. Arama `?q=` parametresini günceller; başka bir arama servisine yönlendirme yapmaz. Türkçe harfler normalize edilir.
+
+Mevcut tema görünümü korunur. Menü, sabit genişlikteki panelin `clip-path` ile açılmasıyla çalışır; yüzlerce katalog kartını yeniden boyutlandırmaz. Escape ile kapatma, klavye odağı, mobil arka plan ve azaltılmış hareket tercihi desteklenir.
+
+Ana sayfa dışındaki gezinme bağlantıları Hugo `relURL` ve `Site.Home.RelPermalink` üzerinden üretilir. GitHub Pages alt dizini korunur. Ücretsiz araç bağlantıları `https://tools.veridostu.com/` adresine gider.
+
+## Araç önerisi ve sponsorlu listeleme
+
+- `/arac-ekle/`: ücretsiz araç önerisi, mevcut kayıt düzeltmesi ve bozuk bağlantı bildirimi.
+- `/sponsorlu-listeleme/`: sponsorlu yerleşim ve iş birliği başvurusu.
+
+Formlar sunucuya veri göndermez ve başvuruyu otomatik kaydetmez. Zorunlu alanlar doğrulandıktan sonra gözden geçirilebilir bir taslak, `mailto:bilgi@veridostu.com` bağlantısı ve kopyalama seçeneği oluşturulur. Gönderim kullanıcının e-posta uygulamasında yapılır. “Gönderildi” veya “Başvurunuz alındı” mesajı gösterilmez. E-posta uygulaması kurulu olmayan veya uzun `mailto` bağlantılarını desteklemeyen cihazlarda metin kopyalanabilir.
+
+Doğrudan form teslimi, otomatik yanıt, başvuru paneli veya spam koruması istenirse ayrıca bir form arka ucu / hizmeti bağlanmalıdır. E-posta anahtarlarını tarayıcı JavaScript’ine koymayın.
+
+Sponsorlu kayıtlar için kaynak veride `sponsored: true` kullanılır. İlgili kart ve detayda **Sponsorlu** etiketi ve dış bağlantılarda `rel="sponsored"` üretilir. Form başvurusu ödeme veya rezervasyon oluşturmaz; fiyat, süre ve yerleşim ayrıca netleştirilir.
+
+## SEO ve sitemap
+
+Ortak şablon her sayfa için title, açıklama, canonical, Open Graph, Twitter ve JSON-LD metaverisi üretir. Araç detayları `SoftwareApplication` ve `BreadcrumbList` içerir; doğrulanmamış fiyat, puan veya yorum şeması oluşturulmaz. Liste sayfalarının sayfalaması kendi canonical adresini kullanır.
+
+Hugo, ana sayfa, araç detayları, sözlük ve kurumsal sayfaları kapsayan `sitemap.xml` üretir; `robots.txt` sitemap’i gösterir. 404 sayfası indekslemeye kapalıdır. Paylaşım görseli `static/assets/images/veridostu-share.png` dosyasındadır.
+
+Özel alan adına geçerken `exampleSite/config.toml` içindeki `baseURL` değerini güncelleyin ve barındırma/DNS ayarlarını ayrıca yapın. Yalnızca başlık veya logo değiştirmek canlı alan adı yapılandırması yapmaz.
+
+## Testler
+
+```bash
+npm ci
+npx playwright install chromium
+python3 scripts/build_site.py
+npm test
+npm run test:e2e
 ```
-- 做了手机电脑自适应以及夜间模式。
-- 增加了搜索功能，以及下拉的热词选项（基于百度 API）。
-- 增加了一言、和风天气的 API。
 
-### 使用说明
+Statik kontrol tüm HTML sayfalarını, site içi kaynakları ve bağlantı hedeflerini, araç detaylarını, JSON-LD, canonical, Open Graph ve sitemap kapsamını denetler. Tarayıcı testleri arama, Hakkımızda dönüşü, menü, kategori geçişleri, araç detayları, başvuru taslağı ve 320 / 390 / 1440 piksel görünümlerini kapsar.
 
-这是一个开源的公益项目，你可以拿来制作自己的网址导航，也可以做与导航无关的网站。
+Yüklü Chrome’u kullanmak için `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ortam değişkenini ayarlayabilirsiniz. Önizleme görselleri `.tmp/` altında üretilir. Testler e-posta göndermez ve harici hizmetleri ziyaret etmez.
 
-WebStack 有非常多的魔改版本，这是其中一个。如果你对本主题进行了一些个性化调整，欢迎在本项目留下你的 [分享](https://github.com/shenweiyan/WebStack-Hugo/issues/10)！
+## Yayınlama
 
+`.github/workflows/hugo.yml`, `main` güncellemelerinde, manuel başlatmada ve günlük zamanlamada verileri hazırlar, derler, doğrular ve `public/` çıktısını GitHub Pages’e dağıtır. Harici veri kaynaklarının erişilebilir olması ve Pages ayarlarının etkin olması gerekir. Günlük veri aktarımı otomatik editoryal doğrulama anlamına gelmez.
 
-### 安装说明
+## Kaynaklar ve lisans
 
-关于 Windows/Linux 下详细的安装与使用说明，请参考文档《WebStack-Hugo | 一个静态响应式导航主题》。
-
-- [链接1](https://weiyan.cc/tech/discussions-10/) | [链接2](https://github.com/shenweiyan/Digital-Garden/discussions/10)
-
-### 感谢
-
-本主题的部分代码参考了以下几个开源项目，特此感谢。
-
-- [WebStackPage/WebStackPage.github.io](https://github.com/WebStackPage/WebStackPage.github.io)
-- [liutongxu/liutongxu.github.io](https://github.com/liutongxu/liutongxu.github.io)
-- [iplaycode/webstack-hugo](https://github.com/iplaycode/webstack-hugo)
-
-感谢以下所有朋友对本主题所做出的贡献。  
-- [@yuanj82](https://github.com/yuanj82)        
-- [@yanbeiyinhanghang](https://github.com/yinhanghang)     
-- [@jetsung](https://github.com/jetsung)
-
-### 赞赏
-
-如果你觉得本项目对你有所帮助，欢迎请作者喝杯热咖啡 >.<
-
-![donate-wecaht-aliapy](https://kg.weiyan.cc/0000/img/donate.webp)
-
-### Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=shenweiyan/WebStack-Hugo&type=Date)](https://star-history.com/#shenweiyan/WebStack-Hugo&Date)
+Tema: [WebStack-Hugo](https://github.com/shenweiyan/WebStack-Hugo), MIT. Özgün lisans `LICENSE` dosyasında korunur. Araç kataloğu izin bildirimleri `datasets/ai-toolbox-license.md` içinde; diğer veri kaynakları ve atıflar [Hakkımızda](exampleSite/content/about.md) sayfasında açıklanır. Ürün adları ve logoları sahiplerine aittir.
