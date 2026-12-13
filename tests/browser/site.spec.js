@@ -221,3 +221,37 @@ test("mobile and desktop layouts fit, share navigation and respect reduced motio
     .evaluate((node) => getComputedStyle(node).transitionDuration);
   expect(duration).toBe("0s");
 });
+
+test("category navigation closes nested items and always exposes a close control", async ({
+  page,
+}) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(home);
+    await page.locator("#vd-menu-toggle").click();
+    const close = page.locator("#vd-sidebar-close");
+    await expect(close).toBeVisible();
+    await close.click();
+    await expect(page.locator("#sidebar")).not.toHaveClass(/is-open/);
+    await page.locator("#vd-menu-toggle").click();
+    await page.locator("#vd-categories-toggle").click();
+    await expect(page.locator("#vd-category-links")).toBeVisible();
+    const links = page.locator("#vd-category-links a");
+    for (const index of [
+      0,
+      Math.floor((await links.count()) / 2),
+      (await links.count()) - 1,
+    ]) {
+      await links.nth(index).click();
+      await expect(page.locator("#vd-category-links")).toBeHidden();
+      await expect(page.locator("#vd-categories-toggle")).toHaveAttribute(
+        "aria-expanded",
+        "false",
+      );
+      await expect(page.locator("#sidebar")).not.toHaveClass(/is-open/);
+      await page.locator("#vd-menu-toggle").click();
+      await expect(close).toBeVisible();
+      await page.locator("#vd-categories-toggle").click();
+    }
+  }
+});

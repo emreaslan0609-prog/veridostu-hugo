@@ -490,3 +490,31 @@ body[data-is-home="false"] .big-header-banner .page-header {
     padding-top: 74px;
   }
 }
+
+/* A collapsed sidebar must never keep child categories visible. */
+#sidebar.mini-sidebar #vd-category-links {
+  display: none !important;
+}
+.vd-sidebar-close {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--vd-surface);
+  color: var(--vd-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#sidebar.is-open .sidebar-logo .logo {
+  padding-right: 26px;
+}
+#sidebar.is-open .sidebar-logo .logo img {
+  max-width: 132px;
+  height: auto;
+}

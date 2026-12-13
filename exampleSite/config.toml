@@ -38,4 +38,4 @@ logoCollapseDark = "assets/images/veridostu.svg"
 [markup.goldmark.renderer]
 unsafe = true
 [params.footer]
-copyright = '&copy; {year} VeriDostu | Tema: [WebStack-Hugo](https://github.com/shenweiyan/WebStack-Hugo)'
+copyright = '&copy; {year} VeriDostu'

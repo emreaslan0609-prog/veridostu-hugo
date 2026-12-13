@@ -5,6 +5,7 @@
   const sidebar = document.getElementById("sidebar");
   const toggle = document.getElementById("vd-menu-toggle");
   const overlay = document.getElementById("vd-menu-overlay");
+  const close = document.getElementById("vd-sidebar-close");
   const mobile = window.matchMedia("(max-width: 767px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   function setMenu(open) {
@@ -16,6 +17,13 @@
       open ? "Yan menüyü kapat" : "Yan menüyü aç",
     );
     overlay.hidden = !open;
+    close.hidden = !open;
+    if (!open) {
+      document.getElementById("vd-category-links").hidden = true;
+      document
+        .getElementById("vd-categories-toggle")
+        .setAttribute("aria-expanded", "false");
+    }
     body.classList.toggle("vd-menu-open", open && mobile.matches);
     sidebar.inert = mobile.matches && !open;
   }
@@ -23,6 +31,10 @@
     setMenu(!sidebar.classList.contains("is-open")),
   );
   overlay.addEventListener("click", () => setMenu(false));
+  close.addEventListener("click", () => {
+    setMenu(false);
+    toggle.focus();
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
       setMenu(false);

@@ -88,3 +88,7 @@ Yüklü Chrome’u kullanmak için `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ortam d
 ## Kaynaklar ve lisans
 
 Tema: [WebStack-Hugo](https://github.com/shenweiyan/WebStack-Hugo), MIT. Özgün lisans `LICENSE` dosyasında korunur. Araç kataloğu izin bildirimleri `datasets/ai-toolbox-license.md` içinde; diğer veri kaynakları ve atıflar [Hakkımızda](exampleSite/content/about.md) sayfasında açıklanır. Ürün adları ve logoları sahiplerine aittir.
+
+## Otomatik işler ve eski dosyalar
+
+Fork kaynağından kod çeken veya birleştiren bir senkronizasyon iş akışı yoktur. Günlük Pages işi yalnızca sizin deponuzun kodunu derler; model/fiyat kaynakları veri olarak alınır. Eski `code-sync` iş akışı, kullanılmayan tema JavaScript dosyaları, eski katalog kopyası ve tasarım arşivleri kaldırılmıştır. Kaynak ve lisans atıfları Hakkımızda ile lisans dosyalarında korunur.
